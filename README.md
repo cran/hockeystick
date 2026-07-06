@@ -7,7 +7,7 @@
 
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
-![R-CMD-check](https://github.com/cortinah/hockeystick/workflows/R-CMD-check/badge.svg)
+[![R-CMD-check](https://github.com/cortinah/hockeystick/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/cortinah/hockeystick/actions/workflows/check-standard.yaml)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/hockeystick)](https://CRAN.R-project.org/package=hockeystick)
 [![](https://cranlogs.r-pkg.org/badges/hockeystick)](https://cran.r-project.org/package=hockeystick)
@@ -41,16 +41,15 @@ temperature chart.
 blog by Joseph Rickert as one of the “Top 40” new packages on CRAN in
 February 2021.
 
-**New in version 0.8.0:** Daily temperature data from
-ClimateReanalyzer.com (see below).
+**New in version 0.9.0:** Global wildfire area burnt and emissions data
+from GWIS.
+
+New in version 0.8.0: Daily temperature data from ClimateReanalyzer.com.
 
 New in version 0.7.0: Globally averaged methane (CH<sub>4</sub>)
 concentration from NOAA.
 
 New in version 0.7.0: Cumulative emissions by country visualization.
-
-New in version 0.6.0: Global CO<sub>2</sub> emissions by region and
-country from GCP.
 
 ## Installation
 
@@ -73,9 +72,11 @@ Plot daily global temperatures since 1940 and current anomaly:
 
 ``` r
 library(hockeystick)
-globaldaily <- get_dailytemp()
+globaldaily <- get_dailytempcop()
 plot_dailytemp(globaldaily)
 ```
+
+<img src="man/figures/README-dailytemp-1.png" alt="" width="60%" />
 
 Retrieve NOAA/ESRL Mauna Loa CO<sub>2</sub> Observatory concentration
 data and plot:
@@ -196,6 +197,21 @@ plot_hurricane_nrg(hurricanes)
 
 <img src="man/figures/README-hurricanes-2.png" alt="" width="60%" />
 
+Retrieve GWIS wildfire data and plot:
+
+``` r
+usfires <- get_fires_area(place='USA', year = 2026)
+plot_fires_area(usfires)
+```
+
+<img src="man/figures/README-fires-1.png" alt="" width="60%" />
+
+``` r
+plot_fires_area(usfires, style = 'weekly')
+```
+
+<img src="man/figures/README-fires-2.png" alt="" width="60%" />
+
 Retrieve NOAA/ESRL CH<sub>4</sub> Globally averaged mean data and plot:
 
 ``` r
@@ -272,7 +288,9 @@ climate_grid()
   World In Data](https://github.com/owid/co2-data)
 - Methane: Lan, X., K.W. Thoning, and E.J. Dlugokencky, NOAA Global
   Monitoring Laboratory (<https://gml.noaa.gov/ccgg/trends_ch4/>).
-- Thank you to Dirk Eddelbuettel for providing the .isConnected function
+- Wildfire data: [Global Wildfire Information System
+  (GWIS)](https://gwis.jrc.ec.europa.eu/)
+- Thank you Dirk Eddelbuettel for providing the .isConnected function
   from his [tint](https://CRAN.R-project.org/package=tint) package to
   test for internet connectivity.
 - Thank you to Chris Campbell and Steven Bernard of the FT Climate

@@ -1,6 +1,6 @@
 Package: hockeystick
 Title: Download and Visualize Essential Climate Change Data
-Version: 0.8.7
+Version: 0.9.0
 Authors@R: 
     person(given = "Hernando",
            family = "Cortina",
@@ -24,9 +24,9 @@ Language: en-US
 VignetteBuilder: quarto
 Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2026-05-11 10:51:18 UTC; hernandocortina
+Packaged: 2026-07-06 11:17:28 UTC; hernandocortina
 Author: Hernando Cortina [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-6790-4870>)
 Maintainer: Hernando Cortina <hch@alum.mit.edu>
 Repository: CRAN
-Date/Publication: 2026-05-11 18:50:21 UTC
+Date/Publication: 2026-07-06 13:40:09 UTC
