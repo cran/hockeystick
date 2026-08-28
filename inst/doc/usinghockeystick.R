@@ -15,6 +15,20 @@ plot_emissions_with_land(emissions)
 
 
 ## -----------------------------------------------------------------------------
+#| label: cmip6
+#| message: false
+proj <- get_cmip6()
+plot_cmip6(proj)
+
+
+## -----------------------------------------------------------------------------
+#| label: cmip6anom
+#| message: false
+anom <- get_cmip6_anom(var = 'prec')
+plot_cmip6_anom(anom)
+
+
+## -----------------------------------------------------------------------------
 #| label: emissionsmap
 #| message: false
 emissions_map()
